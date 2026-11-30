@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ⚠️ SYNTHETIC fixture — simulates Reddit Inbox (should NOT block). -->
+<node index="0" package="com.reddit.frontpage" class="android.widget.FrameLayout"
+      resource-id="" content-desc="" scrollable="false" bounds="[0,0][1080,2400]">
+  <node index="0" package="com.reddit.frontpage" class="android.widget.FrameLayout"
+        resource-id="" content-desc="Inbox" scrollable="false" bounds="[0,0][1080,100]" />
+  <node index="1" package="com.reddit.frontpage" class="androidx.recyclerview.widget.RecyclerView"
+        resource-id="com.reddit.frontpage:id/inbox_list" content-desc="Messages"
+        scrollable="true" bounds="[0,100][1080,2400]" />
+</node>

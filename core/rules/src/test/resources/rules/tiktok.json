@@ -1,0 +1,26 @@
+{
+  "appId": "tiktok",
+  "appPackage": "com.zhiliaoapp.musically",
+  "version": 1,
+  "enabled": true,
+  "blockTargets": [
+    {
+      "target": "HOME_FEED",
+      "detectors": [
+        { "type": "VIEW_ID", "value": "feed_list", "matchMode": "CONTAINS", "scope": "ANY_NODE" }
+      ],
+      "exclusions": [
+        { "type": "CONTENT_DESC", "value": "Messages", "matchMode": "CONTAINS" },
+        { "type": "CONTENT_DESC", "value": "Profile", "matchMode": "CONTAINS" },
+        { "type": "CONTENT_DESC", "value": "Inbox", "matchMode": "CONTAINS" }
+      ]
+    },
+    {
+      "target": "SHORT_VIDEO",
+      "detectors": [
+        { "type": "VIEW_ID", "value": "feed_list", "matchMode": "CONTAINS", "scope": "ANY_NODE" }
+      ],
+      "exclusions": []
+    }
+  ]
+}

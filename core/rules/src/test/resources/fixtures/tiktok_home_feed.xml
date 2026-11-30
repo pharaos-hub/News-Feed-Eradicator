@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ⚠️ SYNTHETIC fixture — view IDs/content-descs are approximate.
+     Verify against a real device before shipping. -->
+<node index="0" package="com.zhiliaoapp.musically" class="android.widget.FrameLayout"
+      resource-id="" content-desc="" scrollable="false" bounds="[0,0][1080,2400]">
+  <node index="0" package="com.zhiliaoapp.musically" class="androidx.recyclerview.widget.RecyclerView"
+        resource-id="com.zhiliaoapp.musically:id/feed_list" content-desc="For You"
+        scrollable="true" bounds="[0,0][1080,2400]" />
+</node>

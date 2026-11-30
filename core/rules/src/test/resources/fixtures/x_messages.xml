@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ⚠️ SYNTHETIC fixture — simulates X Messages (should NOT block). -->
+<node index="0" package="com.twitter.android" class="android.widget.FrameLayout"
+      resource-id="" content-desc="" scrollable="false" bounds="[0,0][1080,2400]">
+  <node index="0" package="com.twitter.android" class="android.widget.FrameLayout"
+        resource-id="" content-desc="Messages" scrollable="false" bounds="[0,0][1080,100]" />
+  <node index="1" package="com.twitter.android" class="androidx.recyclerview.widget.RecyclerView"
+        resource-id="com.twitter.android:id/conversation_list" content-desc="Messages list"
+        scrollable="true" bounds="[0,100][1080,2400]" />
+</node>

@@ -1,0 +1,26 @@
+{
+  "appId": "x",
+  "appPackage": "com.twitter.android",
+  "version": 1,
+  "enabled": true,
+  "blockTargets": [
+    {
+      "target": "HOME_FEED",
+      "detectors": [
+        { "type": "VIEW_ID", "value": "timeline", "matchMode": "CONTAINS", "scope": "ANY_NODE" }
+      ],
+      "exclusions": [
+        { "type": "CONTENT_DESC", "value": "Search", "matchMode": "CONTAINS" },
+        { "type": "CONTENT_DESC", "value": "Messages", "matchMode": "CONTAINS" },
+        { "type": "CONTENT_DESC", "value": "Notifications", "matchMode": "CONTAINS" }
+      ]
+    },
+    {
+      "target": "EXPLORE",
+      "detectors": [
+        { "type": "CONTENT_DESC", "value": "Search", "matchMode": "CONTAINS", "scope": "FOCUSED_NODE" }
+      ],
+      "exclusions": []
+    }
+  ]
+}

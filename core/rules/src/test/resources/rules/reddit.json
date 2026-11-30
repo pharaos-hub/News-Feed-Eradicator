@@ -1,0 +1,26 @@
+{
+  "appId": "reddit",
+  "appPackage": "com.reddit.frontpage",
+  "version": 1,
+  "enabled": true,
+  "blockTargets": [
+    {
+      "target": "HOME_FEED",
+      "detectors": [
+        { "type": "VIEW_ID", "value": "com.reddit.frontpage:id/post_list", "matchMode": "EXACT", "scope": "ANY_NODE" }
+      ],
+      "exclusions": [
+        { "type": "CONTENT_DESC", "value": "Search", "matchMode": "CONTAINS" },
+        { "type": "CONTENT_DESC", "value": "Inbox", "matchMode": "CONTAINS" },
+        { "type": "CONTENT_DESC", "value": "Profile", "matchMode": "CONTAINS" }
+      ]
+    },
+    {
+      "target": "SHORT_VIDEO",
+      "detectors": [
+        { "type": "VIEW_ID", "value": "short_video", "matchMode": "CONTAINS", "scope": "ANY_NODE" }
+      ],
+      "exclusions": []
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ⚠️ SYNTHETIC fixture — view IDs/content-descs are approximate.
+     Verify against a real device before shipping. -->
+<node index="0" package="com.reddit.frontpage" class="android.widget.FrameLayout"
+      resource-id="" content-desc="" scrollable="false" bounds="[0,0][1080,2400]">
+  <node index="0" package="com.reddit.frontpage" class="androidx.recyclerview.widget.RecyclerView"
+        resource-id="com.reddit.frontpage:id/post_list" content-desc="Posts"
+        scrollable="true" bounds="[0,56][1080,2340]" />
+</node>

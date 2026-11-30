@@ -1,0 +1,19 @@
+{
+  "appId": "threads",
+  "appPackage": "com.instagram.barcelona",
+  "version": 1,
+  "enabled": true,
+  "blockTargets": [
+    {
+      "target": "HOME_FEED",
+      "detectors": [
+        { "type": "VIEW_ID", "value": "threads_list", "matchMode": "CONTAINS", "scope": "ANY_NODE" }
+      ],
+      "exclusions": [
+        { "type": "CONTENT_DESC", "value": "Search", "matchMode": "CONTAINS" },
+        { "type": "CONTENT_DESC", "value": "Activity", "matchMode": "CONTAINS" },
+        { "type": "CONTENT_DESC", "value": "Profile", "matchMode": "CONTAINS" }
+      ]
+    }
+  ]
+}

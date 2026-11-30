@@ -1,0 +1,20 @@
+{
+  "appId": "linkedin",
+  "appPackage": "com.linkedin.android",
+  "version": 1,
+  "enabled": true,
+  "blockTargets": [
+    {
+      "target": "HOME_FEED",
+      "detectors": [
+        { "type": "VIEW_ID", "value": "feed_list", "matchMode": "CONTAINS", "scope": "ANY_NODE" }
+      ],
+      "exclusions": [
+        { "type": "CONTENT_DESC", "value": "Messaging", "matchMode": "CONTAINS" },
+        { "type": "CONTENT_DESC", "value": "Search", "matchMode": "CONTAINS" },
+        { "type": "CONTENT_DESC", "value": "Notifications", "matchMode": "CONTAINS" },
+        { "type": "CONTENT_DESC", "value": "Jobs", "matchMode": "CONTAINS" }
+      ]
+    }
+  ]
+}

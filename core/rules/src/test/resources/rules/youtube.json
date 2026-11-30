@@ -1,0 +1,34 @@
+{
+  "appId": "youtube",
+  "appPackage": "com.google.android.youtube",
+  "version": 1,
+  "enabled": true,
+  "blockTargets": [
+    {
+      "target": "HOME_FEED",
+      "detectors": [
+        { "type": "VIEW_ID", "value": "com.google.android.youtube:id/results", "matchMode": "EXACT", "scope": "ANY_NODE" }
+      ],
+      "exclusions": [
+        { "type": "CONTENT_DESC", "value": "Search", "matchMode": "CONTAINS" },
+        { "type": "CONTENT_DESC", "value": "Subscriptions", "matchMode": "CONTAINS" },
+        { "type": "CONTENT_DESC", "value": "Library", "matchMode": "CONTAINS" }
+      ]
+    },
+    {
+      "target": "SHORT_VIDEO",
+      "detectors": [
+        { "type": "VIEW_ID", "value": "reel_recycler_view", "matchMode": "CONTAINS", "scope": "ANY_NODE" },
+        { "type": "CONTENT_DESC", "value": "Shorts", "matchMode": "CONTAINS", "scope": "FOCUSED_NODE" }
+      ],
+      "exclusions": []
+    },
+    {
+      "target": "EXPLORE",
+      "detectors": [
+        { "type": "CONTENT_DESC", "value": "Explore", "matchMode": "CONTAINS", "scope": "FOCUSED_NODE" }
+      ],
+      "exclusions": []
+    }
+  ]
+}
