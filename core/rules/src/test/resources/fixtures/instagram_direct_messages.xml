@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  SYNTHETIC FIXTURE — Instagram Direct Messages screen.
+  Should NOT trigger any block — excluded via content-desc "Direct".
+  ⚠️  UNVERIFIED SELECTORS
+-->
+<hierarchy rotation="0">
+  <node index="0" text="" resource-id="com.instagram.android:id/action_bar_root"
+      class="android.widget.FrameLayout" package="com.instagram.android"
+      content-desc="" clickable="false" enabled="true" focusable="false"
+      bounds="[0,0][1080,2340]">
+    <node index="0" text="Messages" resource-id="com.instagram.android:id/title_view"
+        class="android.widget.TextView" package="com.instagram.android"
+        content-desc="Direct" clickable="false" enabled="true" focusable="false"
+        bounds="[0,60][1080,160]" />
+    <node index="1" text="" resource-id="com.instagram.android:id/thread_list"
+        class="androidx.recyclerview.widget.RecyclerView" package="com.instagram.android"
+        content-desc="" clickable="false" enabled="true" focusable="false"
+        scrollable="true" bounds="[0,160][1080,2340]" />
+  </node>
+</hierarchy>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  SYNTHETIC FIXTURE — Approximates Facebook Messenger conversation list.
+  When this screen is active, the home feed overlay should NOT appear.
+  Exclusion trigger: presence of a node with content-desc containing "Messenger"
+  and absence of news_feed_scroll_view.
+  ⚠️  UNVERIFIED SELECTORS
+-->
+<hierarchy rotation="0">
+  <node index="0" text="" resource-id="com.facebook.katana:id/root_layout"
+      class="android.widget.FrameLayout" package="com.facebook.katana"
+      content-desc="" clickable="false" enabled="true" focusable="false"
+      bounds="[0,0][1080,2340]">
+    <node index="0" text="Chats" resource-id="com.facebook.katana:id/messenger_title"
+        class="android.widget.TextView" package="com.facebook.katana"
+        content-desc="Messenger" clickable="false" enabled="true" focusable="false"
+        bounds="[0,60][1080,160]" />
+    <node index="1" text="" resource-id="com.facebook.katana:id/thread_list"
+        class="androidx.recyclerview.widget.RecyclerView" package="com.facebook.katana"
+        content-desc="" clickable="false" enabled="true" focusable="false"
+        scrollable="true" bounds="[0,160][1080,2340]" />
+  </node>
+</hierarchy>

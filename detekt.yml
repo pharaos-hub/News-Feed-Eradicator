@@ -1,0 +1,25 @@
+# Feed Eradicator – Detekt configuration
+build:
+  maxIssues: 0
+
+style:
+  MagicNumber:
+    active: false  # Overlay timing constants are readable in context
+  WildcardImport:
+    active: true
+
+complexity:
+  LongMethod:
+    threshold: 60
+  LargeClass:
+    threshold: 400
+
+naming:
+  FunctionNaming:
+    active: true
+
+comments:
+  UndocumentedPublicClass:
+    active: false
+  UndocumentedPublicFunction:
+    active: false

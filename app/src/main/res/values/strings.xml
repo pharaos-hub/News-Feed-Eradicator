@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Feed Eradicator</string>
+    <string name="accessibility_service_label">Feed Eradicator – Feed Blocker</string>
+    <string name="accessibility_service_description">
+        Feed Eradicator uses Android\'s Accessibility Service to detect when you are viewing a social
+        media feed and replaces it with a calm screen. It reads the on-screen view hierarchy of
+        supported apps (Facebook, Instagram, and others you choose) only to identify the feed area.
+        No content, keystrokes, or personal data are collected, transmitted, or stored outside your
+        device.
+    </string>
+</resources>

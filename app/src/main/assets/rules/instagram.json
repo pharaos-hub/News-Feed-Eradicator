@@ -1,0 +1,66 @@
+{
+  "appId": "instagram",
+  "appPackage": "com.instagram.android",
+  "version": 1,
+  "enabled": true,
+  "blockTargets": [
+    {
+      "target": "HOME_FEED",
+      "detectors": [
+        {
+          "type": "VIEW_ID",
+          "value": "com.instagram.android:id/recycler_view",
+          "matchMode": "EXACT",
+          "scope": "ANY_NODE"
+        }
+      ],
+      "exclusions": [
+        {
+          "type": "CONTENT_DESC",
+          "value": "Direct",
+          "matchMode": "CONTAINS"
+        },
+        {
+          "type": "CONTENT_DESC",
+          "value": "Search and explore",
+          "matchMode": "CONTAINS"
+        },
+        {
+          "type": "CONTENT_DESC",
+          "value": "New post",
+          "matchMode": "CONTAINS"
+        }
+      ]
+    },
+    {
+      "target": "SHORT_VIDEO",
+      "detectors": [
+        {
+          "type": "CONTENT_DESC",
+          "value": "Reels",
+          "matchMode": "CONTAINS",
+          "scope": "ANY_NODE"
+        }
+      ],
+      "exclusions": [
+        {
+          "type": "CONTENT_DESC",
+          "value": "Direct",
+          "matchMode": "CONTAINS"
+        }
+      ]
+    },
+    {
+      "target": "EXPLORE",
+      "detectors": [
+        {
+          "type": "CONTENT_DESC",
+          "value": "Search and explore",
+          "matchMode": "CONTAINS",
+          "scope": "FOCUSED_NODE"
+        }
+      ],
+      "exclusions": []
+    }
+  ]
+}

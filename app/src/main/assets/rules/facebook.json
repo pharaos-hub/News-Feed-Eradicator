@@ -1,0 +1,43 @@
+{
+  "appId": "facebook",
+  "appPackage": "com.facebook.katana",
+  "version": 1,
+  "enabled": true,
+  "blockTargets": [
+    {
+      "target": "HOME_FEED",
+      "detectors": [
+        {
+          "type": "VIEW_ID",
+          "value": "com.facebook.katana:id/news_feed_scroll_view",
+          "matchMode": "EXACT",
+          "scope": "ANY_NODE"
+        }
+      ],
+      "exclusions": [
+        {
+          "type": "CONTENT_DESC",
+          "value": "Messenger",
+          "matchMode": "CONTAINS"
+        },
+        {
+          "type": "CONTENT_DESC",
+          "value": "Search",
+          "matchMode": "CONTAINS"
+        }
+      ]
+    },
+    {
+      "target": "SHORT_VIDEO",
+      "detectors": [
+        {
+          "type": "VIEW_ID",
+          "value": "reels_container",
+          "matchMode": "CONTAINS",
+          "scope": "ANY_NODE"
+        }
+      ],
+      "exclusions": []
+    }
+  ]
+}

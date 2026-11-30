@@ -1,0 +1,82 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema",
+  "title": "AppRule",
+  "description": "Feed Eradicator rule definition for a single social app.",
+  "type": "object",
+  "required": ["appId", "appPackage", "version", "blockTargets"],
+  "additionalProperties": false,
+  "properties": {
+    "appId": {
+      "type": "string",
+      "description": "Unique rule identifier used as a filename key (e.g. 'facebook').",
+      "pattern": "^[a-z][a-z0-9_-]*$"
+    },
+    "appPackage": {
+      "type": "string",
+      "description": "Android package name (e.g. 'com.facebook.katana')."
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Incremented on each selector update. Used for remote rule comparison."
+    },
+    "enabled": {
+      "type": "boolean",
+      "default": true,
+      "description": "Global enable/disable for this rule. Overridden by per-user toggle in the app."
+    },
+    "blockTargets": {
+      "type": "array",
+      "description": "Ordered list of block-target rules. Evaluated top-to-bottom; first match wins.",
+      "items": {
+        "type": "object",
+        "required": ["target", "detectors"],
+        "additionalProperties": false,
+        "properties": {
+          "target": {
+            "enum": ["HOME_FEED", "SHORT_VIDEO", "EXPLORE", "ALL"],
+            "description": "The category of feed content to block."
+          },
+          "detectors": {
+            "type": "array",
+            "description": "All detectors must match (AND semantics). Empty list always matches.",
+            "items": { "$ref": "#/definitions/SelectorCriterion" }
+          },
+          "exclusions": {
+            "type": "array",
+            "description": "If any exclusion matches, this target is skipped (OR semantics).",
+            "default": [],
+            "items": { "$ref": "#/definitions/SelectorCriterion" }
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "SelectorCriterion": {
+      "type": "object",
+      "required": ["type", "value"],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "enum": ["VIEW_ID", "CONTENT_DESC", "TEXT", "CLASS_NAME", "PACKAGE_EVENT"],
+          "description": "Which node attribute to inspect."
+        },
+        "value": {
+          "type": "string",
+          "description": "The string to match. For REGEX matchMode, a Kotlin Regex pattern."
+        },
+        "matchMode": {
+          "enum": ["EXACT", "CONTAINS", "REGEX"],
+          "default": "EXACT",
+          "description": "How to compare value against the node attribute."
+        },
+        "scope": {
+          "enum": ["ANY_NODE", "ROOT_NODE", "FOCUSED_NODE"],
+          "default": "ANY_NODE",
+          "description": "Which nodes in the tree to search."
+        }
+      }
+    }
+  }
+}

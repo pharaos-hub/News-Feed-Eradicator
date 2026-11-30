@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    AccessibilityService configuration.
+    - packageNames: only the supported social apps are watched (no blanket access).
+    - flags: DEFAULT — no key events, no touch exploration.
+    - accessibilityEventTypes: TYPE_WINDOW_STATE_CHANGED | TYPE_WINDOW_CONTENT_CHANGED
+-->
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:accessibilityEventTypes="typeWindowStateChanged|typeWindowContentChanged"
+    android:accessibilityFeedbackType="feedbackGeneric"
+    android:accessibilityFlags="flagDefault"
+    android:canRetrieveWindowContent="true"
+    android:description="@string/accessibility_service_description"
+    android:notificationTimeout="100"
+    android:packageNames="com.facebook.katana,com.instagram.android,com.google.android.youtube,com.reddit.frontpage,com.twitter.android,com.zhiliaoapp.musically,com.linkedin.android,com.instagram.barcelona"
+    android:settingsActivity="com.feederadicator.MainActivity" />
