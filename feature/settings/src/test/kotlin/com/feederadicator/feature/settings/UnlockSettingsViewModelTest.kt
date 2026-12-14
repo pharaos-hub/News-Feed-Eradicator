@@ -64,6 +64,9 @@ class UnlockSettingsViewModelTest {
         override val strictPinHash: Flow<String>                         = MutableStateFlow("")
         override val strictDisableDelayMinutes: Flow<Int>                = MutableStateFlow(20)
         override val strictDisableRequestedAtMs: Flow<Long>              = MutableStateFlow(0L)
+        // M10
+        override val isRemoteRuleUpdatesEnabled: Flow<Boolean>           = MutableStateFlow(false)
+        override val rulesLastUpdatedMs: Flow<Long>                      = MutableStateFlow(0L)
 
         // Write ops -- M1-M5
         override suspend fun setGlobalBlockingEnabled(enabled: Boolean) {}
@@ -88,6 +91,9 @@ class UnlockSettingsViewModelTest {
         override suspend fun clearStrictPin() {}
         override suspend fun setStrictDisableDelayMinutes(minutes: Int) {}
         override suspend fun setStrictDisableRequestedAt(requestedAtMs: Long) {}
+        // Write ops -- M10
+        override suspend fun setRemoteRuleUpdatesEnabled(enabled: Boolean) {}
+        override suspend fun setRulesLastUpdatedMs(ms: Long) {}
     }
 
     private lateinit var viewModel: UnlockSettingsViewModel

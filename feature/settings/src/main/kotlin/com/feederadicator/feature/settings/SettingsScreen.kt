@@ -37,13 +37,8 @@ import com.feederadicator.data.prefs.AppPreferences
 import com.feederadicator.rules.model.BlockTarget
 
 /**
- * Settings screen: block-granularity controls per supported app.
- *
- * Shows an expandable card per app. When expanded, each [AppPreferences.GRANULAR_TARGETS]
- * entry is shown as a labelled switch. Apps without a rule file yet show a "Rule coming soon"
- * note instead of target switches.
- *
- * Milestones 5–7 will add Schedule, Temporary Unlock, and Strict Mode sections below.
+ * Settings screen: block granularity, schedules, temporary unlock, strict mode,
+ * and remote rule updates.
  */
 @Composable
 fun SettingsScreen(
@@ -80,9 +75,6 @@ fun SettingsScreen(
             Spacer(modifier = Modifier.height(8.dp))
         }
 
-        // TODO(M6): Temporary unlock section
-        // TODO(M7): Strict mode section
-
         item {
             HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
             ScheduleSection()
@@ -98,8 +90,13 @@ fun SettingsScreen(
             val strictState by strictVm.uiState.collectAsState()
             HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
             StrictModeSection(state = strictState)
+        }
+
+        item {
+            HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
+            RuleUpdateSection()
             Spacer(modifier = Modifier.height(16.dp))
-        }        // TODO(M7): Strict mode section
+        }
     }
 }
 

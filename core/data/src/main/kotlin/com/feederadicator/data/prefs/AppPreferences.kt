@@ -236,6 +236,24 @@ class AppPreferences @Inject constructor(
         dataStore.edit { it[Keys.STRICT_DISABLE_REQUESTED_AT_MS] = requestedAtMs }
     }
 
+    // ── Remote rule updates (M10) ─────────────────────────────────────────────
+
+    override val isRemoteRuleUpdatesEnabled: Flow<Boolean> = dataStore.data.map { prefs ->
+        prefs[Keys.REMOTE_RULE_UPDATES_ENABLED] ?: false
+    }
+
+    override val rulesLastUpdatedMs: Flow<Long> = dataStore.data.map { prefs ->
+        prefs[Keys.RULES_LAST_UPDATED_MS] ?: 0L
+    }
+
+    override suspend fun setRemoteRuleUpdatesEnabled(enabled: Boolean) {
+        dataStore.edit { it[Keys.REMOTE_RULE_UPDATES_ENABLED] = enabled }
+    }
+
+    override suspend fun setRulesLastUpdatedMs(ms: Long) {
+        dataStore.edit { it[Keys.RULES_LAST_UPDATED_MS] = ms }
+    }
+
     // ── Keys ─────────────────────────────────────────────────────────────────
 
     private object Keys {
@@ -257,6 +275,9 @@ class AppPreferences @Inject constructor(
         val STRICT_PIN_HASH                  = stringPreferencesKey("strict_pin_hash")
         val STRICT_DISABLE_DELAY_MINUTES     = intPreferencesKey("strict_disable_delay_minutes")
         val STRICT_DISABLE_REQUESTED_AT_MS   = longPreferencesKey("strict_disable_requested_at_ms")
+        // M10 remote rule updates
+        val REMOTE_RULE_UPDATES_ENABLED      = booleanPreferencesKey("remote_rule_updates_enabled")
+        val RULES_LAST_UPDATED_MS            = longPreferencesKey("rules_last_updated_ms")
 
         fun appEnabled(pkg: String)                    = booleanPreferencesKey("app_enabled_$pkg")
         fun targetEnabled(pkg: String, t: BlockTarget) = booleanPreferencesKey("target_enabled_${pkg}_${t.name}")

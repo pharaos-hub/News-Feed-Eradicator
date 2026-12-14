@@ -70,6 +70,13 @@ class UnlockViewModelTest {
         override val dailyCapMinutes: Flow<Int>                          = fakeCapMinutes
         override val lastUnlockResetDate: Flow<String>                   = MutableStateFlow("")
         override val isTypedPhraseRequired: Flow<Boolean>                = fakeTypedPhrase
+        override val isStrictModeEnabled: Flow<Boolean>                  = MutableStateFlow(false)
+        override val strictPinSalt: Flow<String>                         = MutableStateFlow("")
+        override val strictPinHash: Flow<String>                         = MutableStateFlow("")
+        override val strictDisableDelayMinutes: Flow<Int>                = MutableStateFlow(20)
+        override val strictDisableRequestedAtMs: Flow<Long>              = MutableStateFlow(0L)
+        override val isRemoteRuleUpdatesEnabled: Flow<Boolean>           = MutableStateFlow(false)
+        override val rulesLastUpdatedMs: Flow<Long>                      = MutableStateFlow(0L)
 
         override suspend fun setGlobalBlockingEnabled(e: Boolean) {}
         override suspend fun setAppEnabled(p: String, e: Boolean) {}
@@ -86,6 +93,13 @@ class UnlockViewModelTest {
         override suspend fun setDailyCapMinutes(m: Int) { fakeCapMinutes.value = m }
         override suspend fun setLastUnlockResetDate(d: String) {}
         override suspend fun setTypedPhraseRequired(r: Boolean) { fakeTypedPhrase.value = r }
+        override suspend fun setStrictModeEnabled(enabled: Boolean) {}
+        override suspend fun setStrictPin(salt: String, hash: String) {}
+        override suspend fun clearStrictPin() {}
+        override suspend fun setStrictDisableDelayMinutes(minutes: Int) {}
+        override suspend fun setStrictDisableRequestedAt(requestedAtMs: Long) {}
+        override suspend fun setRemoteRuleUpdatesEnabled(enabled: Boolean) {}
+        override suspend fun setRulesLastUpdatedMs(ms: Long) {}
     }
 
     private lateinit var viewModel: UnlockViewModel

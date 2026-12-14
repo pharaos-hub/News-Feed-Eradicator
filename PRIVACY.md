@@ -1,10 +1,10 @@
 # Privacy Policy — Feed Eradicator
 
-**Last updated:** November 2026
+**Last updated:** December 2026
 
 ## Summary
 
-Feed Eradicator is a 100% on-device tool. **It never collects, transmits, or stores any personal data outside your device.**
+Feed Eradicator is a privacy-first application. **It never collects, transmits, or stores any personal data outside your device.**
 
 ---
 
@@ -28,31 +28,30 @@ Android does not provide any other mechanism for a third-party app to detect whi
 
 ## Data stored on your device
 
-Feed Eradicator stores the following data **locally on your device only**, in encrypted or system-protected storage:
+Feed Eradicator stores the following data **locally on your device only**, in private system-protected storage:
 
 | Data | Where stored | Purpose |
 |---|---|---|
 | Per-app blocking toggles | DataStore | Remembers your on/off choices |
 | Block schedule (days/hours) | DataStore | Runs the schedule you configure |
-| Strict mode PIN (hashed) | EncryptedSharedPreferences | Protects strict mode from easy bypass |
+| Strict mode PIN hash + salt | DataStore | Protects strict mode from easy bypass (plaintext PIN never stored) |
 | Block event log (app, timestamp, duration) | Room database (local SQLite) | Powers the Stats dashboard |
-| Unlock event log (duration, timestamp) | Room database (local SQLite) | Tracks daily unlock cap usage |
+| Unlock cap counter & timer | DataStore | Tracks daily unlock cap usage |
+| Remote rule update toggle & timestamp | DataStore | Controls opt-in rule updates and shows last-updated status |
+| Cached rule JSON files | Internal app files (`filesDir`) | Stores verified remote rule updates |
 
 None of this data is transmitted to any server, shared with any third party, or backed up to cloud services (Android backup is disabled).
 
 ---
 
-## Network access
+## Network access (Milestone 10 — Remote Rule Updates)
 
-Feed Eradicator **does not have the `INTERNET` permission** in its Milestone 1–9 releases. It cannot make network requests.
+Feed Eradicator declares the `INTERNET` permission solely for **opt-in remote rule updates**:
 
-If the optional Milestone 10 feature (remote rule updates) is enabled, the app will:
-- Download rule definition files (JSON) from a CDN operated by the developer.
-- Verify each file's SHA-256 digest before applying it.
-- Never transmit any user data, device identifiers, or usage statistics in these requests.
-- Fall back to the bundled rules if the network is unavailable or validation fails.
-
-The optional remote rule update feature will be clearly disclosed in-app and in the Play Store listing when available.
+- **Off by default:** Background rule checks only run if you opt in under **Settings → Rule updates**, or when you explicitly tap **Update now**.
+- **Read-only HTTPS GET:** Requests only fetch a versioned rule manifest and rule JSON files; **no user data, device identifiers, IP logs, cookies, or usage statistics are transmitted**.
+- **SHA-256 verification & schema validation:** Every downloaded rule file is checked against its declared SHA-256 digest and validated against the `AppRule` schema before caching. Any file failing validation is discarded.
+- **Automatic local fallback:** If the device is offline, a download fails, or validation fails, the app seamlessly falls back to the rules bundled inside the APK.
 
 ---
 

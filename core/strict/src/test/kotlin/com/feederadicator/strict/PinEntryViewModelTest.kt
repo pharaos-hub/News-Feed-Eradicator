@@ -61,6 +61,8 @@ class PinEntryViewModelTest {
         override val strictPinHash: Flow<String>                         = fakeHash
         override val strictDisableDelayMinutes: Flow<Int>                = fakeDelayMin
         override val strictDisableRequestedAtMs: Flow<Long>              = fakeRequestedAt
+        override val isRemoteRuleUpdatesEnabled: Flow<Boolean>           = MutableStateFlow(false)
+        override val rulesLastUpdatedMs: Flow<Long>                      = MutableStateFlow(0L)
 
         override suspend fun setGlobalBlockingEnabled(enabled: Boolean) {}
         override suspend fun setAppEnabled(pkg: String, enabled: Boolean) {}
@@ -84,6 +86,8 @@ class PinEntryViewModelTest {
         override suspend fun clearStrictPin() { fakeSalt.value = ""; fakeHash.value = "" }
         override suspend fun setStrictDisableDelayMinutes(minutes: Int) { fakeDelayMin.value = minutes }
         override suspend fun setStrictDisableRequestedAt(requestedAtMs: Long) { fakeRequestedAt.value = requestedAtMs }
+        override suspend fun setRemoteRuleUpdatesEnabled(enabled: Boolean) {}
+        override suspend fun setRulesLastUpdatedMs(ms: Long) {}
     }
 
     /** Minimal fake StrictModeManager that uses the backing flows directly. */

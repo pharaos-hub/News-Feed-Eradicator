@@ -36,8 +36,8 @@ dependencies {
     implementation(libs.kotlinx.coroutines.android)
     ksp(libs.hilt.compiler)
 
-    testImplementation(libs.junit.jupiter)
-    testImplementation(libs.kotlinx.coroutines.test)
-    testImplementation(libs.truth)
-    testRuntimeOnly(libs.junit.jupiter.engine)
+    testImplementation(libs.bundles.testing.unit)
+    testRuntimeOnly(libs.junit5.engine)
 }
+
+tasks.withType<Test> { useJUnitPlatform() }

@@ -62,6 +62,13 @@ class HomeViewModelTest {
         override val dailyCapMinutes: Flow<Int>                          = MutableStateFlow(AppPreferences.DEFAULT_DAILY_CAP_MINUTES)
         override val lastUnlockResetDate: Flow<String>                   = MutableStateFlow("")
         override val isTypedPhraseRequired: Flow<Boolean>                = MutableStateFlow(false)
+        override val isStrictModeEnabled: Flow<Boolean>                  = MutableStateFlow(false)
+        override val strictPinSalt: Flow<String>                         = MutableStateFlow("")
+        override val strictPinHash: Flow<String>                         = MutableStateFlow("")
+        override val strictDisableDelayMinutes: Flow<Int>                = MutableStateFlow(20)
+        override val strictDisableRequestedAtMs: Flow<Long>              = MutableStateFlow(0L)
+        override val isRemoteRuleUpdatesEnabled: Flow<Boolean>           = MutableStateFlow(false)
+        override val rulesLastUpdatedMs: Flow<Long>                      = MutableStateFlow(0L)
 
         override suspend fun setGlobalBlockingEnabled(enabled: Boolean) { fakeGlobal.value = enabled }
         override suspend fun setAppEnabled(pkg: String, enabled: Boolean) {
@@ -93,6 +100,8 @@ class HomeViewModelTest {
         override suspend fun clearStrictPin() {}
         override suspend fun setStrictDisableDelayMinutes(minutes: Int) {}
         override suspend fun setStrictDisableRequestedAt(requestedAtMs: Long) {}
+        override suspend fun setRemoteRuleUpdatesEnabled(enabled: Boolean) {}
+        override suspend fun setRulesLastUpdatedMs(ms: Long) {}
     }
 
     private val fakePermissionChecker = object : PermissionChecker(

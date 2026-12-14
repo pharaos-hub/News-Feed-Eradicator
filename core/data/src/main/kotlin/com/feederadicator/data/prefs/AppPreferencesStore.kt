@@ -50,7 +50,7 @@ interface AppPreferencesStore {
      */
     val isScheduleCurrentlyActive: Flow<Boolean>
 
-    // ── Temporary unlock (M6) ─────────────────────────────────────────────────
+    // ── Temporary unlock (M6) ────────────────────────────────────────────────
 
     /**
      * Epoch millisecond at which the current temporary unlock expires, or `null` if no unlock
@@ -81,7 +81,7 @@ interface AppPreferencesStore {
      */
     val isTypedPhraseRequired: Flow<Boolean>
 
-    // ── Writes ───────────────────────────────────────────────────────────────
+    // ── Writes ────────────────────────────────────────────────────────────────
 
     suspend fun setGlobalBlockingEnabled(enabled: Boolean)
     suspend fun setAppEnabled(packageName: String, enabled: Boolean)
@@ -103,7 +103,7 @@ interface AppPreferencesStore {
     suspend fun setLastUnlockResetDate(date: String)
     suspend fun setTypedPhraseRequired(required: Boolean)
 
-    // ── Strict mode (M7) ──────────────────────────────────────────────────────
+    // ── Strict mode (M7) ────────────────────────────────────────────────────
 
     /**
      * Whether strict mode is active. When `true`, the global-block toggle and settings
@@ -140,4 +140,22 @@ interface AppPreferencesStore {
     suspend fun clearStrictPin()
     suspend fun setStrictDisableDelayMinutes(minutes: Int)
     suspend fun setStrictDisableRequestedAt(requestedAtMs: Long)
+
+    // ── Remote rule updates (M10) ────────────────────────────────────────────
+
+    /**
+     * Whether daily background remote rule updates are opted in.
+     * Default: `false` (no network requests unless explicitly enabled or manually triggered).
+     */
+    val isRemoteRuleUpdatesEnabled: Flow<Boolean>
+
+    /**
+     * Epoch millisecond of the last successful remote rule update check, or `0L` if
+     * rules have never been updated remotely. Default: `0L`.
+     */
+    val rulesLastUpdatedMs: Flow<Long>
+
+    // Remote rule update writes (M10)
+    suspend fun setRemoteRuleUpdatesEnabled(enabled: Boolean)
+    suspend fun setRulesLastUpdatedMs(ms: Long)
 }

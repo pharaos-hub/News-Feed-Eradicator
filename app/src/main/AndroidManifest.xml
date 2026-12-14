@@ -13,6 +13,8 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
     <!-- POST_NOTIFICATIONS: for unlock timer notification (Android 13+) -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- INTERNET: for opt-in remote rule updates (M10, no user data sent) -->
+    <uses-permission android:name="android.permission.INTERNET" />
 
     <application
         android:name=".FeedEradicatorApp"

@@ -6,21 +6,32 @@ import androidx.work.Configuration
 import androidx.work.ExistingPeriodicWorkPolicy
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
+import com.feederadicator.data.prefs.AppPreferencesStore
+import com.feederadicator.data.remote.RuleUpdateScheduler
 import com.feederadicator.data.worker.ScheduleCheckWorker
 import dagger.hilt.android.HiltAndroidApp
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 import java.util.concurrent.TimeUnit
 import javax.inject.Inject
 
 /**
  * Application entry point. Hilt dependency graph root.
  *
- * Also bootstraps WorkManager with Hilt's worker factory (required for [HiltWorker]-annotated
- * workers) and enqueues the periodic [ScheduleCheckWorker].
+ * Bootstraps WorkManager with Hilt's worker factory, enqueues the periodic [ScheduleCheckWorker],
+ * and synchronizes the opt-in remote rule update schedule (M10).
  */
 @HiltAndroidApp
 class FeedEradicatorApp : Application(), Configuration.Provider {
 
     @Inject lateinit var workerFactory: HiltWorkerFactory
+    @Inject lateinit var appPreferences: AppPreferencesStore
+    @Inject lateinit var ruleUpdateScheduler: RuleUpdateScheduler
+
+    private val appScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
     override val workManagerConfiguration: Configuration
         get() = Configuration.Builder()
@@ -30,6 +41,7 @@ class FeedEradicatorApp : Application(), Configuration.Provider {
     override fun onCreate() {
         super.onCreate()
         enqueueScheduleChecker()
+        syncRuleUpdaterSchedule()
     }
 
     // -------------------------------------------------------------------------
@@ -47,5 +59,12 @@ class FeedEradicatorApp : Application(), Configuration.Provider {
             ExistingPeriodicWorkPolicy.KEEP,  // Don't reset if already running
             request,
         )
+    }
+
+    private fun syncRuleUpdaterSchedule() {
+        appScope.launch {
+            val enabled = appPreferences.isRemoteRuleUpdatesEnabled.first()
+            ruleUpdateScheduler.syncPeriodicSchedule(enabled)
+        }
     }
 }

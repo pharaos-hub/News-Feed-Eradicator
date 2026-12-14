@@ -64,6 +64,9 @@ class RuleRepositoryTest {
         override val strictPinHash: Flow<String>                 = MutableStateFlow("")
         override val strictDisableDelayMinutes: Flow<Int>        = MutableStateFlow(20)
         override val strictDisableRequestedAtMs: Flow<Long>      = MutableStateFlow(0L)
+        // M10 remote rule updates stubs
+        override val isRemoteRuleUpdatesEnabled: Flow<Boolean>   = MutableStateFlow(false)
+        override val rulesLastUpdatedMs: Flow<Long>              = MutableStateFlow(0L)
 
         override suspend fun setGlobalBlockingEnabled(enabled: Boolean) {
             fakeGlobalEnabled.value = enabled
@@ -105,6 +108,9 @@ class RuleRepositoryTest {
         override suspend fun clearStrictPin() {}
         override suspend fun setStrictDisableDelayMinutes(minutes: Int) {}
         override suspend fun setStrictDisableRequestedAt(requestedAtMs: Long) {}
+        // M10 remote rule updates no-ops
+        override suspend fun setRemoteRuleUpdatesEnabled(enabled: Boolean) {}
+        override suspend fun setRulesLastUpdatedMs(ms: Long) {}
     }
 
     @BeforeEach

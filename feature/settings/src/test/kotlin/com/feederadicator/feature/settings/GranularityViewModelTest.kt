@@ -59,6 +59,8 @@ class GranularityViewModelTest {
         override val strictPinHash: Flow<String>                         = MutableStateFlow("")
         override val strictDisableDelayMinutes: Flow<Int>                = MutableStateFlow(20)
         override val strictDisableRequestedAtMs: Flow<Long>              = MutableStateFlow(0L)
+        override val isRemoteRuleUpdatesEnabled: Flow<Boolean>           = MutableStateFlow(false)
+        override val rulesLastUpdatedMs: Flow<Long>                      = MutableStateFlow(0L)
 
         override suspend fun setGlobalBlockingEnabled(enabled: Boolean) { fakeGlobal.value = enabled }
         override suspend fun setAppEnabled(pkg: String, enabled: Boolean) {
@@ -90,6 +92,8 @@ class GranularityViewModelTest {
         override suspend fun clearStrictPin() {}
         override suspend fun setStrictDisableDelayMinutes(minutes: Int) {}
         override suspend fun setStrictDisableRequestedAt(requestedAtMs: Long) {}
+        override suspend fun setRemoteRuleUpdatesEnabled(enabled: Boolean) {}
+        override suspend fun setRulesLastUpdatedMs(ms: Long) {}
     }
 
     private lateinit var viewModel: GranularityViewModel
